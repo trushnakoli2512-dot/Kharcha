@@ -17,15 +17,15 @@
 /* Layout: gradient hero with balance, scrolling card pages, bottom tab bar with centre add button, bottom-sheet entry form. */
 :root{
   --bg:#f1f4f7;--card:#ffffff;--ink:#16212b;--mute:#5a6876;--line:#dde3e9;
-  --warn:#b4423a;--inc:#15803d;--scrim:rgba(10,18,26,.5);
+  --warn:#b4423a;--amb:#a15c07;--inc:#15803d;--scrim:rgba(10,18,26,.5);
   --al:#0f766e;--ad:#3fb8ac;--h1:#0f766e;--h2:#0e7490;
   --acc:var(--al);--acc-ink:#ffffff;
   --soft:color-mix(in srgb,var(--acc) 12%,var(--card));
   --f-body:Manrope,"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161c;--card:#18222b;--ink:#e8edf2;--mute:#9aa8b5;--line:#2a3640;--warn:#f0857c;--inc:#4ade80;--acc:var(--ad);--acc-ink:#0a1417;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f161c;--card:#18222b;--ink:#e8edf2;--mute:#9aa8b5;--line:#2a3640;--warn:#f0857c;--inc:#4ade80;--acc:var(--ad);--acc-ink:#0a1417;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161c;--card:#18222b;--ink:#e8edf2;--mute:#9aa8b5;--line:#2a3640;--warn:#f0857c;--amb:#fbbf24;--inc:#4ade80;--acc:var(--ad);--acc-ink:#0a1417;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161c;--card:#18222b;--ink:#e8edf2;--mute:#9aa8b5;--line:#2a3640;--warn:#f0857c;--amb:#fbbf24;--inc:#4ade80;--acc:var(--ad);--acc-ink:#0a1417;color-scheme:dark}
 [data-accent=teal]{--al:#0f766e;--ad:#3fb8ac;--h1:#0f766e;--h2:#0e7490}
 [data-accent=ocean]{--al:#1d4ed8;--ad:#60a5fa;--h1:#1d4ed8;--h2:#0369a1}
 [data-accent=violet]{--al:#6d28d9;--ad:#a78bfa;--h1:#6d28d9;--h2:#4338ca}
@@ -179,6 +179,20 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 .warnbox{background:color-mix(in srgb,var(--warn) 12%,var(--card));border-radius:12px;padding:12px;margin-top:10px;font-weight:600}
 .chk{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px}
+[hidden]{display:none!important}
+select{font:inherit;color:inherit;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:44px}
+select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gear{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;flex:none}
+.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ico{position:relative;display:block;line-height:0}
+.bdg{position:absolute;top:-6px;right:-10px;min-width:18px;height:18px;border-radius:9px;background:var(--warn);color:var(--bg);font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;line-height:1}
+.rm{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.rm.over{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 7%,var(--card))}
+.due{font-size:12.5px;font-weight:700;color:var(--mute)}
+.due.over,.due.today{color:var(--warn)}.due.soon{color:var(--amb)}.due.done{color:var(--inc)}
+.paid .tm,.paid .tv,.paid .ic{opacity:.6}
+.ok{color:var(--inc);font-size:22px;font-weight:800}
+.hero .top .row{gap:8px}
 </style>
 </head>
 <body>
@@ -186,7 +200,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <header class="hero"><div class="wrap">
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="" width="38" height="38"><div><h1 data-i="app">Kharcha</h1><div class="sub" id="heroMonth"></div></div></div>
-    <div class="lang" role="group" aria-label="Language / भाषा"><button id="lEn" lang="en" aria-pressed="true" onclick="setLang('en')">EN</button><button id="lMr" lang="mr" aria-pressed="false" onclick="setLang('mr')">मराठी</button></div>
+    <div class="row" style="flex:none;gap:8px"><div class="lang" role="group" aria-label="Language / भाषा"><button id="lEn" lang="en" aria-pressed="true" onclick="setLang('en')">EN</button><button id="lMr" lang="mr" aria-pressed="false" onclick="setLang('mr')">मराठी</button></div><button class="gear" onclick="goPg('set')" data-ia="nSet" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
   </div>
   <div class="bal"><div class="l" data-i="totalBal">Total balance</div><div class="v" id="heroBal">₹0</div></div>
   <div class="hchips">
@@ -200,7 +214,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <button class="nv" data-pg="day" onclick="goPg('day')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="nDay">Daily</span></button>
   <div><button class="fab" onclick="openAdd()" data-ia="add" aria-label="Add entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
   <button class="nv" data-pg="mon" onclick="goPg('mon')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span data-i="nMon">Monthly</span></button>
-  <button class="nv" data-pg="set" onclick="goPg('set')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span data-i="nSet">Settings</span></button>
+  <button class="nv" data-pg="plan" onclick="goPg('plan')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 14l3 3 5-6"/></svg><i class="bdg" id="planBadge" hidden></i></span><span data-i="nPlan">Plan</span></button>
 </div></nav>
 </div>
 
@@ -208,7 +222,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="grab" aria-hidden="true"></div>
   <div class="row sp"><h2 id="shT" data-i="addEntry">Add entry</h2><button class="x" onclick="closeAdd()" data-ia="close" aria-label="Close">✕</button></div>
-  <div class="seg" role="group" style="margin-top:10px"><button id="kOut" aria-pressed="true" onclick="setKind('out')" data-i="expense">Expense</button><button id="kIn" aria-pressed="false" onclick="setKind('in')" data-i="income">Income</button></div>
+  <div class="seg" role="group" style="margin-top:10px"><button id="kOut" aria-pressed="true" onclick="setKind('out')" data-i="expense">Expense</button><button id="kIn" aria-pressed="false" onclick="setKind('in')" data-i="income">Income</button><button id="kPlan" aria-pressed="false" onclick="setKind('plan')" data-i="planned">Planned</button></div>
   <label class="lb" for="amt" data-i="amount">Amount (₹)</label>
   <div class="amtw"><span aria-hidden="true">₹</span><input id="amt" class="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="0" oninput="this.removeAttribute('aria-invalid')"></div>
   <div class="lb" id="catLb"></div>
@@ -216,8 +230,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <div id="newBox"></div>
   <label class="lb" for="note"><span data-i="note">Note</span> (<span data-i="optional">optional</span>)</label>
   <input id="note" type="text" maxlength="200" autocomplete="off" data-ip="notePh" placeholder="e.g. Auto fare">
-  <label class="lb" for="dt" data-i="date">Date</label>
+  <label class="lb" for="dt" id="dtLb">Date</label>
   <input id="dt" type="date">
+  <div id="planBox" hidden>
+    <label class="lb" for="rmSel" data-i="plRemind">Remind me</label>
+    <select id="rmSel"></select>
+    <label class="chk"><input id="repChk" type="checkbox"><span data-i="plRepeat">Repeat every month</span></label>
+  </div>
   <button class="btn primary" id="saveBtn" onclick="saveAdd()" style="margin-top:18px"></button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -240,7 +259,7 @@ avg:"Average {v} per day",netSav:"Net savings",leftOf:"{l} left of {b}",overB:"{
 byDay:"By day",tapBar:"Tap a bar to open that day.",topExp:"Top expenses",
 language:"Language",appearance:"Appearance",auto:"Auto",light:"Light",dark:"Dark",themeCol:"Theme colour",budget:"Monthly budget (₹)",save:"Save",budSaved:"Budget saved",
 myCats:"My categories",noCustom:"No custom categories yet. Tap “+ New” while adding an entry.",delCat:"Delete category",
-backup:"Backup",dataNote:"Your data is saved only in this browser. Use a backup to move it to another device.",exp:"Export backup",imp:"Import backup",imported:"Imported {n} entries",impFail:"Could not read that file",rpTitle:"Expense report",rpCard:"Report & share",rpHint:"Report for the period selected above.",bXlsx:"Excel",bImg:"Image",bPdf:"PDF",bWa:"Send summary on WhatsApp",bSharePdf:"Share PDF",bShareImg:"Share image",preparing:"Preparing…",fileSaved:"Saved {n}",saveFail:"Could not save the file here. Open the app in a browser or on a computer.",shSummary:"Summary",shCat:"By category",colType:"Type",colCat:"Category / source",colEntries:"Entries",colShare:"Share %",generated:"Generated on {d}",rpMore:"+{n} more entries, full list in the Excel file",rpEmpty:"No entries in this period.",remShort:"Remaining",waTop:"Top spending",allData:"All data",erTitle:"Erase all data",erDesc:"Delete every entry, custom category and the budget from this device.",erBtn:"Erase data…",erWarn:"{n} entries, {c} custom categories and your budget will be deleted from this device for good. This cannot be undone.",erSaveFirst:"Save a backup before erasing:",erSaveX:"Save Excel backup",erSaveJ:"Save restorable backup (JSON)",erSaved:"Backup saved.",erSkip:"I don't need a backup",erCancel:"Cancel",erConfirm:"Erase everything now",erDone:"All data erased"},
+backup:"Backup",dataNote:"Your data is saved only in this browser. Use a backup to move it to another device.",exp:"Export backup",imp:"Import backup",imported:"Imported {n} entries",impFail:"Could not read that file",rpTitle:"Expense report",rpCard:"Report & share",rpHint:"Report for the period selected above.",bXlsx:"Excel",bImg:"Image",bPdf:"PDF",bWa:"Send summary on WhatsApp",bSharePdf:"Share PDF",bShareImg:"Share image",preparing:"Preparing…",fileSaved:"Saved {n}",saveFail:"Could not save the file here. Open the app in a browser or on a computer.",shSummary:"Summary",shCat:"By category",colType:"Type",colCat:"Category / source",colEntries:"Entries",colShare:"Share %",generated:"Generated on {d}",rpMore:"+{n} more entries, full list in the Excel file",rpEmpty:"No entries in this period.",remShort:"Remaining",waTop:"Top spending",allData:"All data",erTitle:"Erase all data",erDesc:"Delete every entry, custom category and the budget from this device.",erBtn:"Erase data…",erWarn:"{n} entries, {c} custom categories, {p} planned expenses and your budget will be deleted from this device for good. This cannot be undone.",erSaveFirst:"Save a backup before erasing:",erSaveX:"Save Excel backup",erSaveJ:"Save restorable backup (JSON)",erSaved:"Backup saved.",erSkip:"I don't need a backup",erCancel:"Cancel",erConfirm:"Erase everything now",erDone:"All data erased",nPlan:"Plan",planned:"Planned",plTitle:"Planned expenses",plNext:"Next month",plTotal:"Planned",plPaid:"Paid",plToPay:"Still to pay",plBalNow:"Balance now",plBalAfter:"After paying the plan",plAdd:"Add planned expense",plSave:"Save plan",plDue:"Due date",plRemind:"Remind me",rmNone:"No reminder",rm0:"On the due day",rm1:"1 day before",rm3:"3 days before",rm7:"1 week before",plRepeat:"Repeat every month",plSaved:"Plan saved",plEmpty:"Nothing planned in this period. Tap + to plan an expense.",plOverdue:"Overdue",rmTitle:"Reminders",rmAll:"See all plans",dueToday:"Due today",dueTomorrow:"Due tomorrow",dueIn:"Due in {n} days",overBy:"{n} day(s) overdue",markPaid:"Mark as paid",paidNote:"Paid",paidDone:"Marked as paid and added to expenses",plDeleted:"Plan deleted",recur:"Monthly",plPending:"Pending"},
 mr:{app:"खर्चा",title:"खर्चा ट्रॅकर",totalBal:"एकूण शिल्लक",incMonth:"या महिन्याचे उत्पन्न",spentMonth:"या महिन्याचा खर्च",
 nOv:"आढावा",nDay:"दैनिक",nMon:"मासिक",nSet:"सेटिंग्ज",add:"नोंद जोडा",addEntry:"नोंद जोडा",close:"बंद करा",
 expense:"खर्च",income:"उत्पन्न",expenses:"खर्च",amount:"रक्कम (₹)",category:"श्रेणी",source:"स्रोत",note:"टीप",optional:"ऐच्छिक",notePh:"उदा. रिक्षा भाडे, भाजीपाला",date:"तारीख",
@@ -255,7 +274,7 @@ avg:"दररोज सरासरी {v}",netSav:"निव्वळ बच�
 byDay:"दिवसानुसार",tapBar:"त्या दिवसाची नोंद पाहण्यासाठी स्तंभ दाबा.",topExp:"सर्वात मोठे खर्च",
 language:"भाषा",appearance:"स्वरूप",auto:"स्वयंचलित",light:"उजळ",dark:"गडद",themeCol:"थीम रंग",budget:"मासिक बजेट (₹)",save:"जतन करा",budSaved:"बजेट जतन झाले",
 myCats:"माझ्या श्रेणी",noCustom:"अजून स्वतःची श्रेणी नाही. नोंद जोडताना ‘+ नवीन’ दाबा.",delCat:"श्रेणी हटवा",
-backup:"बॅकअप",dataNote:"तुमचा डेटा फक्त या ब्राउझरमध्ये साठवला जातो. दुसऱ्या उपकरणावर नेण्यासाठी बॅकअप वापरा.",exp:"बॅकअप डाउनलोड करा",imp:"बॅकअप आयात करा",imported:"{n} नोंदी आयात झाल्या",impFail:"ही फाइल वाचता आली नाही",rpTitle:"खर्च अहवाल",rpCard:"अहवाल व शेअर",rpHint:"वर निवडलेल्या कालावधीचा अहवाल.",bXlsx:"Excel",bImg:"चित्र",bPdf:"PDF",bWa:"WhatsApp वर सारांश पाठवा",bSharePdf:"PDF शेअर करा",bShareImg:"चित्र शेअर करा",preparing:"तयार होत आहे…",fileSaved:"{n} जतन झाली",saveFail:"फाइल येथे जतन करता आली नाही. ब्राउझरमध्ये किंवा संगणकावर उघडा.",shSummary:"सारांश",shCat:"श्रेणीनुसार",colType:"प्रकार",colCat:"श्रेणी / स्रोत",colEntries:"नोंदी",colShare:"वाटा %",generated:"तयार केले: {d}",rpMore:"+{n} आणखी नोंदी, पूर्ण यादी Excel फाइलमध्ये",rpEmpty:"या कालावधीत कोणतीही नोंद नाही.",remShort:"शिल्लक",waTop:"प्रमुख खर्च",allData:"सर्व डेटा",erTitle:"सर्व डेटा पुसून टाका",erDesc:"या उपकरणावरील सर्व नोंदी, स्वतःच्या श्रेणी आणि बजेट हटवा.",erBtn:"डेटा पुसा…",erWarn:"{n} नोंदी, {c} स्वतःच्या श्रेणी आणि तुमचे बजेट या उपकरणावरून कायमचे हटवले जाईल. हे पूर्ववत करता येणार नाही.",erSaveFirst:"पुसण्यापूर्वी बॅकअप जतन करा:",erSaveX:"Excel बॅकअप जतन करा",erSaveJ:"पुनर्संचयित बॅकअप (JSON)",erSaved:"बॅकअप जतन झाला.",erSkip:"मला बॅकअप नको",erCancel:"रद्द करा",erConfirm:"आता सर्व पुसा",erDone:"सर्व डेटा पुसला"}
+backup:"बॅकअप",dataNote:"तुमचा डेटा फक्त या ब्राउझरमध्ये साठवला जातो. दुसऱ्या उपकरणावर नेण्यासाठी बॅकअप वापरा.",exp:"बॅकअप डाउनलोड करा",imp:"बॅकअप आयात करा",imported:"{n} नोंदी आयात झाल्या",impFail:"ही फाइल वाचता आली नाही",rpTitle:"खर्च अहवाल",rpCard:"अहवाल व शेअर",rpHint:"वर निवडलेल्या कालावधीचा अहवाल.",bXlsx:"Excel",bImg:"चित्र",bPdf:"PDF",bWa:"WhatsApp वर सारांश पाठवा",bSharePdf:"PDF शेअर करा",bShareImg:"चित्र शेअर करा",preparing:"तयार होत आहे…",fileSaved:"{n} जतन झाली",saveFail:"फाइल येथे जतन करता आली नाही. ब्राउझरमध्ये किंवा संगणकावर उघडा.",shSummary:"सारांश",shCat:"श्रेणीनुसार",colType:"प्रकार",colCat:"श्रेणी / स्रोत",colEntries:"नोंदी",colShare:"वाटा %",generated:"तयार केले: {d}",rpMore:"+{n} आणखी नोंदी, पूर्ण यादी Excel फाइलमध्ये",rpEmpty:"या कालावधीत कोणतीही नोंद नाही.",remShort:"शिल्लक",waTop:"प्रमुख खर्च",allData:"सर्व डेटा",erTitle:"सर्व डेटा पुसून टाका",erDesc:"या उपकरणावरील सर्व नोंदी, स्वतःच्या श्रेणी आणि बजेट हटवा.",erBtn:"डेटा पुसा…",erWarn:"{n} नोंदी, {c} स्वतःच्या श्रेणी, {p} नियोजित खर्च आणि तुमचे बजेट या उपकरणावरून कायमचे हटवले जाईल. हे पूर्ववत करता येणार नाही.",erSaveFirst:"पुसण्यापूर्वी बॅकअप जतन करा:",erSaveX:"Excel बॅकअप जतन करा",erSaveJ:"पुनर्संचयित बॅकअप (JSON)",erSaved:"बॅकअप जतन झाला.",erSkip:"मला बॅकअप नको",erCancel:"रद्द करा",erConfirm:"आता सर्व पुसा",erDone:"सर्व डेटा पुसला",nPlan:"नियोजन",planned:"नियोजित",plTitle:"नियोजित खर्च",plNext:"पुढील महिना",plTotal:"नियोजित",plPaid:"भरले",plToPay:"भरायचे बाकी",plBalNow:"सध्याची शिल्लक",plBalAfter:"नियोजन भरल्यावर",plAdd:"नियोजित खर्च जोडा",plSave:"नियोजन जतन करा",plDue:"देय तारीख",plRemind:"आठवण करा",rmNone:"आठवण नको",rm0:"देय दिवशी",rm1:"1 दिवस आधी",rm3:"3 दिवस आधी",rm7:"1 आठवडा आधी",plRepeat:"दर महिन्याला पुनरावृत्ती",plSaved:"नियोजन जतन झाले",plEmpty:"या कालावधीत काही नियोजित नाही. खर्च नियोजित करण्यासाठी + दाबा.",plOverdue:"मुदत उलटली",rmTitle:"आठवणी",rmAll:"सर्व नियोजन पहा",dueToday:"आज देय",dueTomorrow:"उद्या देय",dueIn:"{n} दिवसांत देय",overBy:"{n} दिवस उशीर",markPaid:"भरले म्हणून नोंदवा",paidNote:"भरले",paidDone:"भरले म्हणून नोंदवले व खर्चात जोडले",plDeleted:"नियोजन हटवले",recur:"मासिक",plPending:"प्रलंबित"}
 };
 const THEMES=[["teal","Teal","टील"],["ocean","Ocean","समुद्र"],["violet","Violet","जांभळा"],["rose","Rose","गुलाबी"],["sunset","Sunset","सूर्यास्त"],["forest","Forest","जंगल"],["gold","Gold","सोनेरी"],["slate","Slate","राखाडी"]];
 const EMO=["🏷️","☕","🍕","🍎","🥛","🐕","🧾","🧴","🔧","🚗","🛵","🏥","📚","🎮","🧳","💍","🙏","🌱","🏏","💈"];
@@ -273,6 +292,7 @@ let S={items:[],budget:0,lang:null,mode:"auto",theme:"teal",custom:[]};
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
 if(!Array.isArray(S.items))S.items=[];
 if(!Array.isArray(S.custom))S.custom=[];
+if(!Array.isArray(S.plans))S.plans=[];
 if(S.lang!=="en"&&S.lang!=="mr")S.lang=(navigator.language||"").slice(0,2)==="mr"?"mr":"en";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -390,6 +410,7 @@ function ovView(){
   const open=ins(bef)-outs(bef),inc=ins(rng),exp=outs(rng),rem=inc-exp;
   const P=[["today",t("today")],["month",t("pThis")],["last",t("pLast")],["custom",t("pCustom")]];
   return `<h2 class="sr">${t("nOv")}</h2>
+  ${reminderCard()}
   <div class="seg">${P.map(p=>`<button aria-pressed="${pre===p[0]}" onclick="setPre('${p[0]}')">${p[1]}</button>`).join("")}</div>
   <div class="card"><div class="row"><div class="grow"><label class="lb0" for="rf">${t("from")}</label><input id="rf" type="date" value="${rf}" onchange="setRange()"></div><div class="grow"><label class="lb0" for="rt">${t("to")}</label><input id="rt" type="date" value="${rt}" onchange="setRange()"></div></div></div>
   <div class="card"><div class="mute">${t("remaining")}</div><div class="big" style="color:${rem<0?"var(--warn)":"var(--inc)"}">${inr(rem)}</div>
@@ -459,7 +480,7 @@ function delCat(id){
   save();render();
 }
 async function exportData(){
-  return saveFile("kharcha-backup-"+iso(new Date())+".json",JSON.stringify({app:"kharcha",v:1,items:S.items,budget:S.budget,custom:S.custom},null,1));
+  return saveFile("kharcha-backup-"+iso(new Date())+".json",JSON.stringify({app:"kharcha",v:1,items:S.items,budget:S.budget,custom:S.custom,plans:S.plans},null,1));
 }
 function importData(inp){
   const f=inp.files&&inp.files[0];if(!f)return;
@@ -469,6 +490,13 @@ function importData(inp){
       const d=JSON.parse(r.result);if(!d||!Array.isArray(d.items))throw 0;
       const safe=/^[\w.-]{1,40}$/,have=new Set(S.items.map(x=>String(x.id)));let n=0;
       (d.custom||[]).forEach(c=>{if(c&&safe.test(String(c.id))&&c.name&&!S.custom.some(z=>z.id===String(c.id)))S.custom.push({id:String(c.id),type:c.type==="in"?"in":"out",icon:String(c.icon||"🏷️").slice(0,8),name:String(c.name).slice(0,24),h:(+c.h||200)%360})});
+      const ph=new Set(S.plans.map(q=>q.id));
+      (d.plans||[]).forEach(q=>{
+        if(!q||!(q.amt>0)||!/^\d{4}-\d\d-\d\d$/.test(String(q.due)))return;
+        const id=(q.id!=null&&safe.test(String(q.id)))?String(q.id):newId();
+        if(ph.has(id))return;ph.add(id);
+        S.plans.push({id:id,amt:+q.amt,cat:safe.test(String(q.cat))?String(q.cat):"Other",note:String(q.note||"").slice(0,200),due:String(q.due),remind:[-1,0,1,3,7].indexOf(+q.remind)>=0?+q.remind:1,rep:q.rep==="month"?"month":"none",done:!!q.done});
+      });
       d.items.forEach(x=>{
         if(!x||!(x.amt>0)||!/^\d{4}-\d\d-\d\d$/.test(String(x.date)))return;
         const id=(x.id!=null&&safe.test(String(x.id)))?String(x.id):newId();
@@ -483,29 +511,37 @@ function importData(inp){
 }
 
 /* ---------- add sheet ---------- */
+const ck=()=>addKind==="in"?"in":"out";
 function paintSheet(){
-  const k=addKind,list=catList(k);
+  const k=ck(),list=catList(k);
   if(!list.some(c=>c.id===addCat[k]))addCat[k]=list[0].id;
-  $("kOut").setAttribute("aria-pressed",k==="out");$("kIn").setAttribute("aria-pressed",k==="in");
+  $("kOut").setAttribute("aria-pressed",addKind==="out");$("kIn").setAttribute("aria-pressed",addKind==="in");$("kPlan").setAttribute("aria-pressed",addKind==="plan");
   $("catLb").textContent=k==="in"?t("source"):t("category");
   $("cgrid").innerHTML=list.map(c=>`<button class="chip" aria-pressed="${c.id===addCat[k]}" onclick="pickCat('${c.id}')"><span class="e" style="background:${cTint(c)}" aria-hidden="true">${esc(c.icon)}</span>${esc(cName(c))}</button>`).join("")+`<button class="chip add" aria-expanded="${newOpen}" onclick="toggleNew()"><span class="e" aria-hidden="true">+</span>${t("newTag")}</button>`;
-  $("saveBtn").textContent=k==="in"?t("saveInc"):t("saveExp");
+  $("saveBtn").textContent=addKind==="in"?t("saveInc"):addKind==="plan"?t("plSave"):t("saveExp");
+  $("planBox").hidden=addKind!=="plan";
+  $("dtLb").textContent=addKind==="plan"?t("plDue"):t("date");
+  const v=$("rmSel").value||"1";
+  $("rmSel").innerHTML=[["-1","rmNone"],["0","rm0"],["1","rm1"],["3","rm3"],["7","rm7"]].map(r=>`<option value="${r[0]}"${r[0]===v?" selected":""}>${t(r[1])}</option>`).join("");
 }
 function paintNew(){
   $("newBox").innerHTML=newOpen?`<div class="newc"><div class="lb0">${t("newCat")}</div><div class="emo" role="group" aria-label="${t("pickIcon")}">${EMO.map(e=>`<button aria-pressed="${e===newIcon}" onclick="pickIcon('${e}',this)">${e}</button>`).join("")}</div><div class="row"><input id="cname" type="text" maxlength="24" placeholder="${t("catName")}" aria-label="${t("catName")}" autocomplete="off"><button class="btn" onclick="addCatNew()">${t("addCat")}</button></div></div>`:"";
 }
-function setKind(k){addKind=k;paintSheet()}
-function pickCat(id){addCat[addKind]=id;paintSheet()}
+function setKind(k){addKind=k;if(k==="plan"&&$("dt").value<=iso(new Date()))$("dt").value=addDays(iso(new Date()),1);paintSheet()}
+function pickCat(id){addCat[ck()]=id;paintSheet()}
 function toggleNew(){newOpen=!newOpen;paintSheet();paintNew();if(newOpen)setTimeout(()=>{const e=$("cname");if(e)e.focus()},30)}
 function pickIcon(e,btn){newIcon=e;btn.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===btn))}
 function addCatNew(){
   const n=$("cname").value.trim();if(!n){$("cname").focus();return}
-  const c={id:"c"+Date.now().toString(36),type:addKind,icon:newIcon||"🏷️",name:n.slice(0,24),h:Math.floor(Math.random()*360)};
-  S.custom.push(c);addCat[addKind]=c.id;newOpen=false;save();paintSheet();paintNew();
+  const c={id:"c"+Date.now().toString(36),type:ck(),icon:newIcon||"🏷️",name:n.slice(0,24),h:Math.floor(Math.random()*360)};
+  S.custom.push(c);addCat[ck()]=c.id;newOpen=false;save();paintSheet();paintNew();
 }
 function openAdd(){
   lastFocus=document.activeElement;
-  $("dt").value=pg==="day"?cur:iso(new Date());
+  addKind=pg==="plan"?"plan":(addKind==="plan"?"out":addKind);
+  const td=iso(new Date());
+  $("dt").value=addKind==="plan"?(plRf>td?plRf:addDays(td,1)):(pg==="day"?cur:td);
+  $("rmSel").innerHTML="";$("repChk").checked=false;
   newOpen=false;paintSheet();paintNew();
   document.body.classList.add("sheet-open");$("app").inert=true;
   setTimeout(()=>$("amt").focus(),60);
@@ -517,6 +553,7 @@ function closeAdd(){
 function saveAdd(){
   const amt=parseFloat($("amt").value);
   if(!(amt>0)){$("amt").setAttribute("aria-invalid","true");$("amt").focus();return}
+  if(addKind==="plan"){savePlan(amt);return}
   const d=$("dt").value||iso(new Date());
   S.items.push({id:newId(),amt:Math.round(amt*100)/100,type:addKind,cat:addCat[addKind],note:$("note").value.trim().slice(0,200),date:d});
   save();cur=d;$("amt").value="";$("note").value="";
@@ -544,7 +581,8 @@ function hero(){
 function render(){
   applyStatic();hero();
   document.querySelectorAll(".nv[data-pg]").forEach(b=>b.setAttribute("aria-current",b.dataset.pg===pg?"page":"false"));
-  $("view").innerHTML=({ov:ovView,day:dayView,mon:monView,set:setView})[pg]();
+  $("view").innerHTML=({ov:ovView,day:dayView,mon:monView,plan:planView,set:setView})[pg]();
+  planBadge();
   if(pg==="ov")paintTx();
   if(document.body.classList.contains("sheet-open")){paintSheet();paintNew()}
 }
@@ -615,7 +653,7 @@ function allRange(){
   const ds=S.items.map(x=>x.date).sort();return [ds[0],ds[ds.length-1]];
 }
 const rangeLabel=d=>fmtD(d.a,{day:"numeric",month:"short",year:"numeric"})+" – "+fmtD(d.b,{day:"numeric",month:"short",year:"numeric"});
-function makeXlsx(d,title){
+function makeXlsx(d,title,plans){
   const H=s=>({v:s,s:1});
   const sum1=[[H(title)],[t("from"),fmtD(d.a,{day:"numeric",month:"long",year:"numeric"})],[t("to"),fmtD(d.b,{day:"numeric",month:"long",year:"numeric"})],[],
     [t("income"),{v:d.inc,s:3}],[t("expenses"),{v:d.exp,s:3}],[H(t("remaining")),{v:d.rem,s:4}],[],[t("opening"),{v:d.open,s:3}],[t("closing"),{v:d.close,s:3}],[],[t("generated",{d:fmtD(iso(new Date()),{day:"numeric",month:"short",year:"numeric"})})]];
@@ -625,7 +663,13 @@ function makeXlsx(d,title){
   const ct=[[H(t("colType")),H(t("colCat")),H(t("colEntries")),H(t("total")+" (₹)"),H(t("colShare"))]];
   d.co.forEach(r=>ct.push([t("expense"),cName(r.c),r.n,{v:r.v,s:3},d.exp?Math.round(r.v/d.exp*1000)/10:0]));
   d.ci.forEach(r=>ct.push([t("income"),cName(r.c),r.n,{v:r.v,s:3},d.inc?Math.round(r.v/d.inc*1000)/10:0]));
-  return xlsx([[t("shSummary"),sum1,[26,26]],[t("txs"),tx,[13,12,24,36,16,16]],[t("shCat"),ct,[12,26,10,16,10]]]);
+  const sh=[[t("shSummary"),sum1,[26,26]],[t("txs"),tx,[13,12,24,36,16,16]],[t("shCat"),ct,[12,26,10,16,10]]];
+  if(plans&&plans.length){
+    const pl=[[H(t("plDue")),H(t("colCat")),H(t("note")),H(t("amount")),H(t("colType")),H(t("plRepeat"))]];
+    plans.slice().sort(byDue).forEach(q=>pl.push([{v:serial(q.due),s:2},cName(catOf("out",q.cat)),q.note||"",{v:q.amt,s:3},q.done?t("paidNote"):t("plPending"),q.rep==="month"?t("recur"):""]));
+    sh.push([t("plTitle"),pl,[13,24,36,16,12,12]]);
+  }
+  return xlsx(sh);
 }
 
 async function fontsReady(){
@@ -776,12 +820,12 @@ function reportCard(){
 let erOpen=false,erBk=false,erOk=false;
 async function erSaveX(){
   const r=allRange(),d=repData(r[0],r[1]);
-  if(await saveFile("kharcha-all-data-"+iso(new Date())+".xlsx",makeXlsx(d,t("app")+" · "+t("allData")))){erBk=true;render()}
+  if(await saveFile("kharcha-all-data-"+iso(new Date())+".xlsx",makeXlsx(d,t("app")+" · "+t("allData"),S.plans))){erBk=true;render()}
 }
 async function erSaveJ(){if(await exportData()){erBk=true;render()}}
 function doErase(){
   if(!(erBk||erOk))return;
-  S.items=[];S.custom=[];S.budget=0;catF=null;gone=null;erOpen=false;erBk=false;erOk=false;
+  S.items=[];S.custom=[];S.plans=[];S.budget=0;catF=null;gone=null;erOpen=false;erBk=false;erOk=false;
   save();render();toast(t("erDone"));
 }
 function eraseCard(){
@@ -789,13 +833,99 @@ function eraseCard(){
   if(!erOpen)return `<div class="card danger"><b>${t("erTitle")}</b><div class="mute" style="margin:6px 0 12px">${t("erDesc")}</div><button class="btn dng" onclick="erOpen=true;render()">${t("erBtn")}</button></div>`;
   const can=erBk||erOk;
   return `<div class="card danger" role="alertdialog" aria-labelledby="erH"><b id="erH">⚠️ ${t("erTitle")}</b>
-  <div class="warnbox">${t("erWarn",{n:n,c:c})}</div>
+  <div class="warnbox">${t("erWarn",{n:n,c:c,p:S.plans.length})}</div>
   <div class="mute" style="margin:12px 0 8px">${t("erSaveFirst")}</div>
   <div class="row"><button class="btn grow" onclick="erSaveX()">${t("erSaveX")}</button><button class="btn grow" onclick="erSaveJ()">${t("erSaveJ")}</button></div>
   ${erBk?`<div class="mute inc" style="margin-top:8px">✓ ${t("erSaved")}</div>`:""}
   <label class="chk"><input id="erOk" type="checkbox" ${erOk?"checked":""} onchange="erOk=this.checked;render()"><span>${t("erSkip")}</span></label>
   <div class="row" style="margin-top:12px"><button class="btn grow" onclick="erOpen=false;erBk=false;erOk=false;render()">${t("erCancel")}</button><button class="btn grow dng solid" ${can?"":"disabled"} onclick="doErase()">${t("erConfirm")}</button></div></div>`;
 }
+
+/* ---------- planned expenses and reminders ---------- */
+let plPre="next",plRf="",plRt="",goneP=null;
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const addMonthsClamp=(s,n)=>{const p=s.split("-").map(Number),f=new Date(p[0],p[1]-1+n,1),dim=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();f.setDate(Math.min(p[2],dim));return iso(f)};
+const dayDiff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const byDue=(a,b)=>a.due<b.due?-1:a.due>b.due?1:0;
+function setPlPre(p){
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth();
+  if(p==="next"){plRf=iso(new Date(y,m+1,1));plRt=iso(new Date(y,m+2,0))}
+  else if(p==="this"){plRf=iso(new Date(y,m,1));plRt=iso(new Date(y,m+1,0))}
+  else if(p==="all"){plRf="0000-01-01";plRt="9999-12-31"}
+  else if(p==="custom"&&plRf.slice(0,4)==="0000"){plRf=iso(new Date(y,m,1));plRt=iso(new Date(y,m+1,0))}
+  plPre=p;if(pg==="plan")render();
+}
+function setPlRange(){
+  plRf=$("prf").value||plRf;plRt=$("prt").value||plRt;
+  if(plRf>plRt){const z=plRf;plRf=plRt;plRt=z}
+  plPre="custom";render();
+}
+function dueInfo(p){
+  const d=dayDiff(p.due,iso(new Date()));
+  if(p.done)return {k:"done",txt:t("paidNote")};
+  if(d<0)return {k:"over",txt:t("overBy",{n:-d})};
+  if(d===0)return {k:"today",txt:t("dueToday")};
+  if(d===1)return {k:"soon",txt:t("dueTomorrow")};
+  return {k:d<=7?"soon":"later",txt:t("dueIn",{n:d})};
+}
+const isRem=p=>!p.done&&p.remind>=0&&dayDiff(p.due,iso(new Date()))<=p.remind;
+const reminders=()=>S.plans.filter(isRem).sort(byDue);
+function planRow(p,compact){
+  const c=catOf("out",p.cat),inf=dueInfo(p);
+  return `<div class="tx${p.done?" paid":""}"><span class="ic" style="background:${cTint(c)}" aria-hidden="true">${esc(c.icon)}</span><div class="tm"><b>${esc(cName(c))}${p.rep==="month"?` <span class="mute">↻ ${t("recur")}</span>`:""}</b><div class="mute nt${p.note?"":" none"}">${p.note?esc(p.note):t("noNote")}</div><div class="due ${inf.k}">${fmtD(p.due,{day:"numeric",month:"short"})} · ${inf.txt}</div></div><div class="tv">${inr(p.amt)}</div>${p.done?"":`<button class="del ok" onclick="payPlan('${p.id}')" aria-label="${t("markPaid")}" title="${t("markPaid")}">✓</button>`}${compact?"":`<button class="del" onclick="delPlan('${p.id}')" aria-label="${t("delete")}">✕</button>`}</div>`;
+}
+function reminderCard(){
+  const l=reminders();if(!l.length)return "";
+  return `<div class="card rm"><div class="row sp"><b>🔔 ${t("rmTitle")}</b><span class="mute">${nEnt(l.length)} · ${inr(sum(l))}</span></div>${l.slice(0,3).map(p=>planRow(p,true)).join("")}<button class="pill" onclick="goPg('plan')">${t("rmAll")} ›</button></div>`;
+}
+function planView(){
+  const td=iso(new Date()),all=S.plans.slice().sort(byDue);
+  const rng=all.filter(p=>p.due>=plRf&&p.due<=plRt);
+  const over=all.filter(p=>!p.done&&p.due<td&&!(p.due>=plRf&&p.due<=plRt));
+  const tot=sum(rng),paid=sum(rng.filter(p=>p.done)),left=tot-paid,bal=ins(S.items)-outs(S.items);
+  const P=[["next",t("plNext")],["this",t("pThis")],["custom",t("pCustom")],["all",t("all")]];
+  let list="",last="";
+  rng.forEach(p=>{
+    if(p.due!==last){last=p.due;const day=sum(rng.filter(x=>x.due===p.due));list+=`<div class="dh"><span>${fmtD(p.due,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</span><span>${inr(day)}</span></div>`}
+    list+=planRow(p);
+  });
+  return `<h2 class="sr">${t("plTitle")}</h2>
+  <div class="seg">${P.map(x=>`<button aria-pressed="${plPre===x[0]}" onclick="setPlPre('${x[0]}')">${x[1]}</button>`).join("")}</div>
+  ${plPre==="custom"?`<div class="card"><div class="row"><div class="grow"><label class="lb0" for="prf">${t("from")}</label><input id="prf" type="date" value="${plRf}" onchange="setPlRange()"></div><div class="grow"><label class="lb0" for="prt">${t("to")}</label><input id="prt" type="date" value="${plRt}" onchange="setPlRange()"></div></div></div>`:""}
+  <div class="card"><div class="mute">${t("plToPay")}</div><div class="big">${inr(left)}</div>
+  <div class="stats"><div><div class="mute">${t("plTotal")}</div><b>${inr(tot)}</b></div><div><div class="mute">${t("plPaid")}</div><b class="inc">${inr(paid)}</b></div><div><div class="mute">${t("plBalNow")}</div><b>${inr(bal)}</b></div><div><div class="mute">${t("plBalAfter")}</div><b style="color:${bal-left<0?"var(--warn)":"inherit"}">${inr(bal-left)}</b></div></div></div>
+  <button class="btn primary" style="margin-bottom:12px" onclick="openAdd()">+ ${t("plAdd")}</button>
+  ${over.length?`<div class="card rm over"><div class="row sp"><b>⚠️ ${t("plOverdue")}</b><span class="mute">${inr(sum(over))}</span></div>${over.map(p=>planRow(p)).join("")}</div>`:""}
+  <div class="card">${rng.length?list:`<div class="empty">${t("plEmpty")}</div>`}</div>`;
+}
+function payPlan(id){
+  const p=S.plans.find(x=>x.id===id);if(!p||p.done)return;
+  const it={id:newId(),amt:p.amt,type:"out",cat:p.cat,note:p.note,date:iso(new Date())};
+  S.items.push(it);p.done=true;p.paidOn=it.date;p.itemId=it.id;p.nextId=null;
+  if(p.rep==="month"){const n={id:newId(),amt:p.amt,cat:p.cat,note:p.note,due:addMonthsClamp(p.due,1),remind:p.remind,rep:"month",done:false};S.plans.push(n);p.nextId=n.id}
+  save();render();toast(t("paidDone"),[t("undo"),"undoPay('"+id+"')"]);
+}
+function undoPay(id){
+  const p=S.plans.find(x=>x.id===id);if(!p||!p.done)return;
+  S.items=S.items.filter(x=>x.id!==p.itemId);
+  if(p.nextId)S.plans=S.plans.filter(x=>x.id!==p.nextId);
+  p.done=false;delete p.paidOn;delete p.itemId;delete p.nextId;
+  save();render();$("toast").classList.remove("on");
+}
+function delPlan(id){
+  const i=S.plans.findIndex(x=>x.id===id);if(i<0)return;
+  goneP=S.plans.splice(i,1)[0];save();render();toast(t("plDeleted"),[t("undo"),"undoDelPlan()"]);
+}
+function undoDelPlan(){if(goneP){S.plans.push(goneP);goneP=null;save();render();$("toast").classList.remove("on")}}
+function savePlan(amt){
+  const due=$("dt").value;if(!due){$("dt").focus();return}
+  S.plans.push({id:newId(),amt:Math.round(amt*100)/100,cat:addCat.out,note:$("note").value.trim().slice(0,200),due:due,remind:parseInt($("rmSel").value,10),rep:$("repChk").checked?"month":"none",done:false});
+  save();$("amt").value="";$("note").value="";
+  if(pg==="plan"&&(due<plRf||due>plRt))setPlPre("all");
+  closeAdd();render();toast(t("plSaved"));
+}
+function planBadge(){const n=reminders().length,b=$("planBadge");b.hidden=!n;b.textContent=n>9?"9+":String(n)}
+setPlPre("next");
 
 applyTheme();render();
 </script>
